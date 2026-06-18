@@ -41,7 +41,7 @@ public class BookTree {
         return newNode;
     }
     Node AddtionNode(Node node,Book data){
-if(rootOfbook=null){
+if(rootOfbook==null){
 return new Node(data);
 }
 if(node.data.isbn<data.isbn)
