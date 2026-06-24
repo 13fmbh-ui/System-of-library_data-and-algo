@@ -16,7 +16,6 @@ public class BookTree {
         return getHigh(node.left) - getHigh(node.right);
     }
 
-    // تصحيح الاسم الإملائي
     Node rightRotate(Node node) {
         Node newnode = node.left;
         Node temp = newnode.right;
@@ -27,7 +26,6 @@ public class BookTree {
         return newnode;
     }
 
-    // تصحيح الاسم الإملائي
     Node leftRotate(Node node) {
         Node newNode = node.right;
         Node temp = newNode.left;
@@ -52,21 +50,17 @@ public class BookTree {
         
         int balance = getBalance(node); 
         
-        // 1. Left Left Case
         if (balance > 1 && data.isbn < node.left.data.isbn) 
             return rightRotate(node);
             
-        // 2. Right Right Case
         if (balance < -1 && data.isbn > node.right.data.isbn) 
             return leftRotate(node); 
             
-        // 3. Left Right Case (تم التصحيح هنا لاستدعاء leftRotate أولاً)
         if (balance > 1 && data.isbn > node.left.data.isbn) { 
             node.left = leftRotate(node.left); 
             return rightRotate(node); 
         } 
         
-        // 4. Right Left Case (تم التصحيح هنا لاستدعاء rightRotate أولاً)
         if (balance < -1 && data.isbn < node.right.data.isbn) { 
             node.right = rightRotate(node.right); 
             return leftRotate(node); 
@@ -74,7 +68,6 @@ public class BookTree {
         return node;
     }
 
-    // دالة مساعدة للطباعة تتأكد من الشجرة أولاً ثم تطبع بترتيب In-order
     void printTree() {
         if (rootOfbook == null) {
             System.out.println("The tree is empty");
@@ -97,7 +90,6 @@ public class BookTree {
        return root.data; 
     } 
     public Node delete (Node root,Book data){ 
-        // if we don't find the val 
     if (root == null) 
        return null; 
      if(data.isbn < root.data.isbn) 
@@ -105,15 +97,12 @@ public class BookTree {
     else if(data.isbn> root.data.isbn) 
         root.right = delete(root.right,data); 
     else { 
-            // if no children 
        if(root.left==null && root.right==null) 
           return null; 
-            //if only one child 
         else if (root.left==null) 
            return root.right; 
         else if (root.right ==null) 
            return root.left; 
-            //if two children 
          else { 
          Book node =minElement(root.right); 
          root.data = node; 
@@ -125,16 +114,13 @@ public class BookTree {
  if (balance>1&&getBalance(root.left)>= 0) { 
         return rightRotate(root); 
     } 
-    //left-right rotation case 
     if (balance>1&& getBalance(root.left) < 0) { 
         root.left = leftRotate(root.left); 
         return rightRotate(root); 
     } 
-    //left rotation case 
   if(balance<-1&&getBalance(root.right)<=0) { 
         return leftRotate(root); 
     } 
-    //right-left rotation case 
   if(balance< -1&&getBalance(root.right) > 0) { 
         root.right = rightRotate(root.right); 
         return leftRotate(root); 
@@ -181,4 +167,5 @@ return false;
 
 }
 }
+
 

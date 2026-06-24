@@ -1,19 +1,35 @@
+
+
 public class Main {
 
 public static void main(String[] args) {
     BookTree tree = new BookTree();
 
     Book b1 = new Book(101); 
-    Book b2 = new Book(105);
+    Book b2 = new Book(101);
     Book b3 = new Book(102);
-    b3.increaseCopies(8);
 
-    tree.rootOfbook = tree.insert(tree.rootOfbook, b1);
-    tree.rootOfbook = tree.insert(tree.rootOfbook, b2);
-    tree.rootOfbook = tree.insert(tree.rootOfbook, b3);
+    BorrowRecordQueue queue = new BorrowRecordQueue();
+    queue.enqueue(new BorrowRecord(b3,new Member(11)));
+     queue.enqueue(new BorrowRecord(b2,new Member(12)));
+      queue.enqueue(new BorrowRecord(b1,new Member(11)));
 
-System.out.println(""+tree.searchByISBN(b3, 8, true)+b3.numOfCopyBook);
-    tree.printTree(); 
+       
+
+    // queue.enqueue(new BorrowRecord(b1, new Member(2020)));
+    // queue.enqueue(new BorrowRecord(b2, new Member(2021)));
+    // queue.enqueue(new BorrowRecord(b3, new Member(2019)));
+    queue.printBorrowRecords();
+
+
+    // b3.increaseCopies(8);
+
+//     tree.rootOfbook = tree.insert(tree.rootOfbook, b1);
+//     tree.rootOfbook = tree.insert(tree.rootOfbook, b2);
+//     tree.rootOfbook = tree.insert(tree.rootOfbook, b3);
+
+// System.out.println(""+tree.searchByISBN(b3, 8, true)+b3.numOfCopyBook);
+    // tree.printTree(); 
 
 }
 
