@@ -127,45 +127,60 @@ public class BookTree {
     } 
 return root; 
   } 
-boolean search(Book data){
-    if(rootOfbook==null){
+Book search(int isbn) {
+    if (rootOfbook == null) {
+        return null; 
+    }
+    
+    Node current = rootOfbook;
+    while (current != null) {
+        if (isbn == current.data.isbn) {
+            return current.data; 
+        }
+        else if (isbn < current.data.isbn) {
+            current = current.left; 
+        }
+        else {
+            current = current.right; 
+        }
+    }
+    
+    return null;
+}
+
+boolean searchByISBN(Book book, int copy, boolean isautomation) {
+    if (book == null) {
         return false;
     }
-    Node current = rootOfbook;
-    while(current!=null){
-if(data.isbn==current.data.isbn){
-    return true;
-}
-else if(data.isbn<current.data.isbn){
-    current=current.left;
-}
-else{
-    current=current.right;
-}
+
+ Book foundBook = search(book.isbn); 
+    if (foundBook != null) {
+        if (isautomation) {
+            foundBook.numOfCopyBook += copy; 
+            return true;
+        } else {
+            if (foundBook.numOfCopyBook >= copy) {
+                foundBook.numOfCopyBook -= copy; 
+                return true;
+            }
+            return false;
+        }
     }
-    return false;
+
+    return false; 
 }
-boolean searchByISBN(Book book,int copy,boolean isautmaation){
-if (book==null){
-    return false;}
+int avilbalecopy(Node rootOfbook){ 
+    if(rootOfbook==null) return 0;
     else {
-if(search(book)){
-if(isautmaation){
-     book.increaseCopies(copy);
-     return true;
-    
+return rootOfbook.data.numOfCopyBook+avilbalecopy(rootOfbook.left)+avilbalecopy(rootOfbook.right);
     }
+}
+
+int totalbook(Node rootOfbook){ 
+    if(rootOfbook==null) return 0;
     else {
-        return book.decreaseCopies(copy);
+return 1+totalbook(rootOfbook.left)+totalbook(rootOfbook.right);
     }
-
-
-}
-return false;
-}
-
-
 }
 }
-
 

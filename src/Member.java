@@ -4,9 +4,8 @@ public class Member {
  String status;
  int age;
  String nationality;
-
     public Member(int year) {
         this.year = year;
     }
-    
+     
 }
