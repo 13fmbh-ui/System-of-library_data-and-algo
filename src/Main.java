@@ -1,50 +1,45 @@
 import java.time.LocalDate;
 import java.util.Scanner;
 
-// Req 1 to Req 8: Complete System Integration and Validation Testing Layer
-// Time Complexity: Dynamic based on the user-selected operation sequences
 public class Main {
     public static void main(String[] args) {
         systemOfLibrary librarySystem = new systemOfLibrary();
         Scanner scanner = new Scanner(System.in);
 
-        // ضخ بيانات ابتدائية فورية في النظام لكي لا تجد المكتبة فارغة عند بدء التشغيل
         Author authorAhmad = new Author("Ahmad Khaled", 0);
         Author authorOmar = new Author("Omar Fayed", 0);
-        
-        // كتاب 101 متوفر بنسخة واحدة، كتاب 102 مخلص تماماً (0 نسخة) لتجربة قوائم الانتظار
-        librarySystem.bookTree.insertBook(new Book(101, "Java Programming", authorAhmad, 400, 1, "2024"));
+        librarySystem.bookTree.insertBook(new Book(101, "Java Programming", authorAhmad, 400, 2, "2024"));
         librarySystem.bookTree.insertBook(new Book(102, "Data Structures", authorOmar, 550, 0, "2025"));
 
-        System.out.println("=================================================");
-        System.out.println("   INITIALIZING LIBRARY MANAGEMENT SYSTEM (AVL)  ");
-        System.out.println("=================================================");
-
         while (true) {
-            System.out.println("\n--- MAIN SYSTEM MENU (ALL REQUIREMENTS) ---");
-            System.out.println("1. Add/Insert a New Book (Req 1 & Req 2: AVL Balanced Insert)");
-            System.out.println("2. Delete/Remove a Book (Req 1 & Req 2: AVL Balanced Delete)");
-            System.out.println("3. Search & Modify Stock Copies (Req 1 & Req 2: searchByISBN)");
-            System.out.println("4. Request to Borrow a Book (Req 2 & Req 5: Gatekeeper Limits & Max-Heap)");
-            System.out.println("5. Return a Book (Req 2 & Req 7: Hand-to-Hand Transfer Optimization)");
-            System.out.println("6. Update/Extend Borrow Duration (Req 3: Modify Return Date)");
-            System.out.println("7. Print Priority Waiting Queue Status (Req 4: Max-Heap Visualizer)");
-            System.out.println("8. Print Advanced System Reports (Req 6: Deep Data Analytics)");
-            System.out.println("9. Exit Library System");
-            System.out.print("Enter your choice (1-9): ");
+            System.out.println("\n📱 ============================================= 📱");
+            System.out.println("            LIBRARY MOBILE APP - DASHBOARD        ");
+            System.out.println(" 📱 ============================================= 📱");
+            System.out.println("  1. 📚 Add a New Book (AVL Insert)");
+            System.out.println("  2. 🔍 Search for a Book (AVL Search)");
+            System.out.println("  3. ⚙️ Modify Book Stock Copies (searchByISBN)");
+            System.out.println("  4. 🗑️ Delete a Book (AVL Delete)");
+            System.out.println("  5. 👤 Register a New Borrower (Borrow Book & Notify)");
+            System.out.println("  6. 🔎 Search for a Borrower (Active Check)");
+            System.out.println("  7. 🔄 Update Borrower Record Data (Extend / Return)");
+            System.out.println("  8. 📊 Advanced Analytical Dashboard Reports");
+            System.out.println("  9. ⏳ View Waiting List Queue (Max-Heap Display)");
+            System.out.println("  10. 🚫 Shutdown Application");
+            System.out.println(" 📱 ============================================= 📱");
+            System.out.print("👉 Tap an option (1-10): ");
             
             int choice = scanner.nextInt();
-            if (choice == 9) {
-                System.out.println("\nExiting Terminal. System shutting down gracefully...");
+            if (choice == 10) {
+                System.out.println("\nClosing Mobile App session... Goodbye! 🛑");
                 break;
             }
 
             switch (choice) {
-                case 1: // Req 1 & 2: إضافة كتاب للشجرة وإعادة موازنتها تلقائياً
-                    System.out.println("\n--- Add New Book (AVL Insert) ---");
-                    System.out.print("Enter Book ISBN (Integer Key): ");
+                case 1:
+                    System.out.println("\n(Screen: Add New Book)");
+                    System.out.print("Enter Book ISBN: ");
                     int isbn = scanner.nextInt();
-                    scanner.nextLine(); // Clear buffer split
+                    scanner.nextLine(); 
                     System.out.print("Enter Book Title: ");
                     String title = scanner.nextLine();
                     System.out.print("Enter Author Name: ");
@@ -53,133 +48,147 @@ public class Main {
                     int pages = scanner.nextInt();
                     System.out.print("Enter Initial Stock Copies: ");
                     int copies = scanner.nextInt();
-                    scanner.nextLine(); // Clear buffer
+                    scanner.nextLine(); 
                     System.out.print("Enter Publish Year: ");
                     String pubYear = scanner.nextLine();
 
                     Author authorObj = new Author(authName, 0);
-                    Book newBook = new Book(isbn, title, authorObj, pages, copies, pubYear);
-                    
-                    librarySystem.bookTree.insertBook(newBook);
-                    System.out.println("[+] Success: Book inserted and AVL Tree height balanced safely.");
+                    librarySystem.bookTree.insertBook(new Book(isbn, title, authorObj, pages, copies, pubYear));
+                    System.out.println("✅ Success: Book uploaded to cloud database.");
                     break;
 
-                case 2: // Req 1 & 2: حذف كتاب من الشجرة موازنتها تلقائياً
-                    System.out.println("\n--- Delete a Book (AVL Delete) ---");
-                    System.out.print("Enter Book ISBN to Delete: ");
-                    int delIsbn = scanner.nextInt();
-                    
-                    Book bookToDelete = librarySystem.bookTree.search(delIsbn);
-                    if (bookToDelete != null) {
-                        librarySystem.bookTree.rootOfbook = librarySystem.bookTree.delete(librarySystem.bookTree.rootOfbook, bookToDelete);
-                        System.out.println("[+] Success: Book removed and AVL Tree re-balanced successfully.");
+                case 2:
+                    System.out.println("\n🔍 (Screen: Search for a Book)");
+                    System.out.print("Enter Book ISBN to find: ");
+                    int fIsbn = scanner.nextInt();
+                    Book foundB = librarySystem.bookTree.search(fIsbn);
+                    if (foundB != null) {
+                        System.out.println("📖 Book Found: " + foundB.nameOfbook + " | Available Copies: " + foundB.numOfCopyBook);
                     } else {
-                        System.out.println("[!] Error: Book not found in the library catalog.");
+                        System.out.println("❌ Error: Book does not exist.");
+                    }
+                    break;
+                              case 3: // 3. تعديل نسخ كتاب (زيادة ذكية أو نقصان آمن)
+                    System.out.println("\n⚙️ [Screen: Modify Book Copies]");
+                    System.out.print("Enter Book ISBN: ");
+                    int mIsbn = scanner.nextInt();
+                    System.out.print("Enter Amount of Copies: ");
+                    int modAmt = scanner.nextInt();
+                    System.out.print("Select Mode (1 for Addition / 2 for Deduction): ");
+                    int modeSelected = scanner.nextInt();
+                    
+                    // استدعاء الدالة المركزية الشاملة للصلاحيتين معاً
+                    librarySystem.modifyBookCopies(mIsbn, modAmt, modeSelected);
+                    break;
+
+
+                case 4:
+                    System.out.println("\n🗑️ (Screen: Delete a Book)");
+                    System.out.print("Enter Book ISBN to permanently remove: ");
+                    int dIsbn = scanner.nextInt();
+                    Book bDel = librarySystem.bookTree.search(dIsbn);
+                    if (bDel != null) {
+                        librarySystem.bookTree.rootOfbook = librarySystem.bookTree.delete(librarySystem.bookTree.rootOfbook, bDel);
+                        System.out.println("✅ Success: Book wiped out from AVL Tree.");
+                    } else {
+                        System.out.println("❌ Error: Book not found.");
                     }
                     break;
 
-                case 3: // Req 1 & 2: دالة البحث المتقدمة وتعديل النسخ
-                    System.out.println("\n--- Search & Modify Stock Copies ---");
-                    System.out.print("Enter Book ISBN to Update: ");
-                    int searchIsbn = scanner.nextInt();
-                    System.out.print("Enter Number of Copies: ");
-                    int modCopies = scanner.nextInt();
-                    System.out.println("Select Mode: 1 for Addition (isautomation=true), 2 for Deduction (isautomation=false)");
-                    int mode = scanner.nextInt();
-                    
-                    Book dummyBook = new Book(searchIsbn, "", null, 0, 0, "");
-                    boolean isMod = librarySystem.bookTree.searchByISBN(dummyBook, modCopies, (mode == 1));
-                    
-                    if (isMod) {
-                        System.out.println("[+] Success: Stock inventory quantities modified successfully inside AVL Node.");
-                    } else {
-                        System.out.println("[!] Failed: Book not found or deduction rejected due to insufficient stock.");
-                    }
-                    break;
-
-                case 4: // Req 2 & 5: استعارة كتاب مع فحص القيود والـ Max-Heap
-                    System.out.println("\n--- Request Book Borrowing (Gatekeeper Check) ---");
+                case 5:
+                    System.out.println("\n👤 (Screen: Register New Borrower Transaction)");
                     System.out.print("Enter Student ID: ");
                     int sid = scanner.nextInt();
-                    scanner.nextLine(); // Clear buffer
+                    scanner.nextLine(); 
                     System.out.print("Enter Student Name: ");
                     String sname = scanner.nextLine();
-                    System.out.print("Enter Academic Year Seniority (1 to 4): ");
+                    System.out.print("Enter Academic Year (1-4): ");
                     int syear = scanner.nextInt();
-                    System.out.print("Enter Book ISBN to Borrow: ");
+                    System.out.print("Enter Book ISBN to request: ");
                     int bisbn = scanner.nextInt();
-                    scanner.nextLine(); // Clear buffer
+                    scanner.nextLine(); 
                     System.out.print("Enter Student Status: ");
                     String sstatus = scanner.nextLine();
                     System.out.print("Enter Student Age: ");
                     int sage = scanner.nextInt();
-                    scanner.nextLine(); // Clear buffer
+                    scanner.nextLine(); 
                     System.out.print("Enter Student Nationality: ");
                     String snat = scanner.nextLine();
 
-                    Member memberObj = new Member(sid, sname, syear, sstatus, sage, snat);
-                    // تنفيذ عملية الاستعارة مع فحص سقف الـ 3 كتب والنسخ
-                    librarySystem.borrowBook(memberObj, bisbn);
+                    // ⚡ الفحص التفاعلي الجديد لخدمة الإشعارات الذكية
+                    boolean wantSMS = false;
+                    Book checkStockBook = librarySystem.bookTree.search(bisbn);
+                    if (checkStockBook != null && checkStockBook.numOfCopyBook == 0) {
+                        System.out.print("🔔 Notice: Book is out of stock! Would you like to subscribe to SMS Notifications when it becomes available? (Y/N): ");
+                        String ans = scanner.next();
+                        if (ans.equalsIgnoreCase("Y")) {
+                            wantSMS = true;
+                            System.out.println("📲 [Subscribed]: You will receive an SMS alert immediately upon return.");
+                        }
+                    }
+
+                    Member mObj = new Member(sid, sname, syear, sstatus, sage, snat);
+                    librarySystem.borrowBook(mObj, bisbn, wantSMS); // تمرير خيار الطالب للدالة
                     break;
 
-                case 5: // Req 2 & 7: إرجاع كتاب ديناميكياً والتمرير الفوري للمنتظرين
-                    System.out.println("\n--- Return a Book (Hand-to-Hand Optimization) ---");
+                case 6:
+                    System.out.println("\n🔎 (Screen: Search for a Borrower Account)");
                     System.out.print("Enter Student ID: ");
-                    int rsid = scanner.nextInt();
-                    System.out.print("Enter Book ISBN to Return: ");
-                    int ribsn = scanner.nextInt();
-                    
-                    // استدعاء دالة الإرجاع المركزية الذكية لتحديث البيانات بشكل ديناميكي
-                    librarySystem.returnBook(rsid, ribsn);
+                    int checkSid = scanner.nextInt();
+                    int activeCount = librarySystem.countCurrentBorrowsForMember(checkSid);
+                    System.out.println("📊 Account Status: Student ID " + checkSid + " currently holds (" + activeCount + ") active books.");
                     break;
 
-                case 6: // Req 3: تحديث وتمديد فترة الاستعارة (تاريخ الإرجاع المتوقع)
-                    System.out.println("\n--- Req 3: Update Borrow Record Duration ---");
-                    System.out.print("Enter Student ID: ");
-                    int usid = scanner.nextInt();
-                    System.out.print("Enter Book ISBN: ");
-                    int uisbn = scanner.nextInt();
-                    System.out.print("Enter Number of Days to Extend: ");
-                    int extendedDays = scanner.nextInt();
+                case 7:
+                    System.out.println("\n🔄 (Screen: Update Borrower Records)");
+                    System.out.println("  1. Extend Book Due Date (Req 3)");
+                    System.out.println("  2. Check-in / Return a Borrowed Book (Hand-to-Hand Pass)");
+                    System.out.print("Select sub-action (1-2): ");
+                    int subChoice = scanner.nextInt();
                     
-                    // تحديث التاريخ وزيادة الأيام منطقياً في الـ ArrayList
-                    LocalDate newExtDate = LocalDate.now().plusDays(14 + extendedDays);
-                    boolean isUpdated = librarySystem.update(usid, uisbn, newExtDate);
-                    
-                    if (isUpdated) {
-                        System.out.println("[+] Success: Borrow record updated. New expiration set to: " + newExtDate);
-                    } else {
-                        System.out.println("[!] Failed: Match target not found or transaction completed.");
+                    if (subChoice == 1) {
+                        System.out.print("Enter Student ID: ");
+                        int usid = scanner.nextInt();
+                        System.out.print("Enter Book ISBN: ");
+                        int uisbn = scanner.nextInt();
+                        System.out.print("Enter Extension Days: ");
+                        int extDays = scanner.nextInt();
+                        LocalDate extDate = LocalDate.now().plusDays(14 + extDays);
+                        if (librarySystem.update(usid, uisbn, extDate)) System.out.println("✅ Success: Deadline pushed to " + extDate);
+                        else System.out.println("❌ Failed: Transaction not found.");
+                    } else if (subChoice == 2) {
+                        System.out.print("Enter Student ID: ");
+                        int rsid = scanner.nextInt();
+                        System.out.print("Enter Book ISBN to Return: ");
+                        int ribsn = scanner.nextInt();
+                        librarySystem.returnBook(rsid, ribsn);
                     }
                     break;
 
-                case 7: // Req 4: عرض طابور الانتظار للـ Max-Heap لمعاينة الأولوية
-                    System.out.println("\n--- Req 4: Priority Queue Layout Visualizer ---");
+                case 8:
+                    System.out.println("\n================ 📊 BUSINESS INTELLIGENCE REPORT ================");
+                    librarySystem.printInventoryReport();
+                    librarySystem.bookTree.calculateMostBorrowedBook();
+                    if (librarySystem.bookTree.maxBorrowedNode != null) 
+                                            // تابع لـ case 8
+                    if (librarySystem.bookTree.maxBorrowedNode != null) {
+                        System.out.println("-> Top Requested Material: " + librarySystem.bookTree.maxBorrowedNode.data.nameOfbook + " (" + librarySystem.bookTree.maxBorrowedNode.data.borrowcount + " times)");
+                    }
+                    librarySystem.bookTree.printMostReadAuthor();
+                    System.out.println("==================================================================");
+                    break;
+
+                case 9: // 9. طباعة قائمة المنتظرين (الـ Heap البصري)
+                    System.out.println("\n⏳ (Screen: Priority Waiting List Queue - Max-Heap)");
                     librarySystem.waitingQueue.printBorrowRecords();
                     break;
 
-                case 8: // Req 6: لوحة تحكم التحليلات الإحصائية المتقدمة والتقارير الـ 3
-                    System.out.println("\n================ ANALYTICS DASHBOARD REPORT ================");
-                    // أ. تقارير أعداد الشجرة الإجمالية
-                    librarySystem.printInventoryReport();
-                    
-                    librarySystem.bookTree.calculateMostBorrowedBook();
-                    if (librarySystem.bookTree.maxBorrowedNode != null) {
-                        System.out.println("-> Most Popular Book Title: " + librarySystem.bookTree.maxBorrowedNode.data.nameOfbook + 
-                                           " (Borrowed " + librarySystem.bookTree.maxBorrowedNode.data.borrowcount + " times)");
-                    } else {
-                        System.out.println("-> Most Popular Book Title: None");
-                    }
-                    
-                    librarySystem.bookTree.printMostReadAuthor();
-                    System.out.println("==============================================================");
-                    break;
-
                 default:
-                    System.out.println("[!] Invalid choice index. Please input a number from 1 to 9.");
+                    System.out.println("⚠️ Invalid application screen index.");
             } 
         } 
         
         scanner.close(); 
     } 
-} 
+}
+
