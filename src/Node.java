@@ -7,5 +7,6 @@ public class Node {
 
     public Node(Book data) {
         this.data = data;
+        this.high = 1;
     }
 }
