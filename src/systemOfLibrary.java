@@ -44,7 +44,6 @@ public class systemOfLibrary {
         return false;
     }
 
-    // ⬇️ التحديث: أضفنا متغير boolean notify لمعرفة خيار الطالب
     public void borrowBook(Member member, int isbn, boolean notify) {
         Book targetBook = bookTree.search(isbn);
 
@@ -60,7 +59,7 @@ public class systemOfLibrary {
         }
 
         BorrowRecord newRecord = new BorrowRecord(targetBook, member);
-        newRecord.wantsNotification = notify; // تثبيت القرار في ورقة السجل
+        newRecord.wantsNotification = notify; 
 
         if (targetBook.numOfCopyBook > 0) {
             targetBook.borrowcount++;
@@ -73,7 +72,6 @@ public class systemOfLibrary {
         }
     }
 
-    // ⬇️ التحديث: دالة الإرجاع أصبحت تفحص وترسل الإشعار فوراً عند السحب
     public void returnBook(int memberId, int isbn) {
         boolean success = ReturnBorrowsForMember(memberId, isbn);
 
@@ -106,7 +104,6 @@ public class systemOfLibrary {
             activeRecords.add(nextStudent);
             System.out.println("🔥 Optimization Action: Book passed directly from the leaving member to the waiting member: " + nextStudent.member.id + ". Shelf stock remains 0.");
 
-            // ⚡ السحر الهندسي الجديد: فحص الرغبة وإطلاق رسالة الجوال الذكية
             if (nextStudent.wantsNotification) {
                 System.out.println("\n📲 [💬 AUTOMATED SMS NOTIFICATION SENT]");
                 System.out.println("   To: " + nextStudent.member.name + " (ID: " + nextStudent.member.id + ")");
@@ -137,16 +134,12 @@ public void modifyBookCopies(int isbn, int amt, int mode) {
         return;
     }
 
-    // ----------------------------------------------------
-    // ⚡ الحالة الأولى (mode == 1): الزيادة الذكية والتوزيع التلقائي على الـ Heap
-    // ----------------------------------------------------
     if (mode == 1) {
         System.out.println("\n📦 [Processing Supply]: Injecting " + amt + " new copies for '" + targetBook.nameOfbook + "'...");
         
         while (amt > 0) {
             int targetIndex = -1;
 
-            // البحث في طابور الهيب عن أول طالب ينتظر هذا الـ isbn بالتحديد
             for (int i = 0; i < waitingQueue.borrowRecords.size(); i++) {
                 if (waitingQueue.borrowRecords.get(i).book.isbn == isbn) {
                     targetIndex = i;
@@ -154,12 +147,10 @@ public void modifyBookCopies(int isbn, int amt, int mode) {
                 }
             }
 
-            // إذا فرغ الطابور من المنتظرين لهذا الكتاب، نكسر الحلقة
             if (targetIndex == -1) {
                 break;
             }
 
-            // سحب الطالب الأعلى أولوية وتصحيح الهيب
             BorrowRecord nextStudent = waitingQueue.borrowRecords.get(targetIndex);
             waitingQueue.borrowRecords.set(targetIndex, waitingQueue.borrowRecords.get(waitingQueue.borrowRecords.size() - 1));
             waitingQueue.borrowRecords.remove(waitingQueue.borrowRecords.size() - 1);
@@ -167,10 +158,9 @@ public void modifyBookCopies(int isbn, int amt, int mode) {
                 waitingQueue.max_haep(waitingQueue.borrowRecords, 0);
             }
 
-            // تمرير الكتاب "من يد ليد" وتفعيل السجل وتحديث العداد
             nextStudent.book.borrowcount++; 
             activeRecords.add(nextStudent);
-            amt--; // اقتطاع نسخة من الشحنة الواردة
+            amt--; 
 
             System.out.println("🔥 Supply Optimization: 1 new copy passed directly to waiting Member: " 
                                + nextStudent.member.id + " (" + nextStudent.member.name + "). Remaining supply: " + amt);
@@ -180,7 +170,6 @@ public void modifyBookCopies(int isbn, int amt, int mode) {
             }
         }
 
-        // تخزين الفائض في الشجرة على الرفوف
         if (amt > 0) {
             targetBook.numOfCopyBook += amt;
             System.out.println("✅ Success: Remaining " + amt + " copies safely added to AVL Tree shelves.");
@@ -188,13 +177,11 @@ public void modifyBookCopies(int isbn, int amt, int mode) {
             System.out.println("✅ Success: All incoming copies were fully absorbed by the waiting queue.");
         }
     } 
-    // ----------------------------------------------------
-    // ⚡ الحالة الثانية (mode == 2): النقصان اليدوي الآمن من الرفوف (AVL Shelf Deduction)
-    // ----------------------------------------------------
+    
     else if (mode == 2) {
         System.out.println("\n⚙️ [Processing Deduction]: Attempting to remove " + amt + " copies from shelves...");
         if (targetBook.numOfCopyBook >= amt) {
-            targetBook.numOfCopyBook -= amt; // الخصم من الشجرة مباشرة
+            targetBook.numOfCopyBook -= amt; 
             System.out.println("✅ Success: Safely removed " + amt + " copies from AVL Tree shelves. Current stock left: " + targetBook.numOfCopyBook);
         } else {
             System.out.println("❌ Failed: Operation rejected! Insufficient stock on shelves. Available to remove: " + targetBook.numOfCopyBook);
