@@ -18,16 +18,17 @@ public class Book {
         this.borrowcount = 0;
     }
 
-    public void increaseCopies(int amount) {
-        this.numOfCopyBook += amount;
-    }
+    // public void increaseCopies(int amount) {
+    //     this.numOfCopyBook += amount;
+    // }
 
-    public boolean decreaseCopies(int amount) {
-        if (this.numOfCopyBook >= amount) {
-            this.numOfCopyBook -= amount;
-            return true;
+    // public boolean decreaseCopies(int amount) {
+    //     if (this.numOfCopyBook >= amount) {
+    //         this.numOfCopyBook -= amount;
+    //         return true;
 
-        }
-        return false;
-    }
+    //     }
+    //     return false;
+    // }
+    
 }
