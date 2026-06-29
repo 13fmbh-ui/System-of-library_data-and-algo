@@ -247,6 +247,9 @@ public class LibraryGUI {
         passLabel.setBounds(60, 295, 280, 18);
         RoundedPasswordField passField = new RoundedPasswordField("Enter password...");
         passField.setBounds(60, 317, 260, 42);
+        JButton eyeBtn = createEyeButton(passField);
+        eyeBtn.setBounds(325, 322, 32, 32);
+        rightPanel.add(eyeBtn);
  
         // Error label
         JLabel errLabel = createLabel("", 11, Font.PLAIN, ACCENT_RED);
@@ -416,6 +419,7 @@ public class LibraryGUI {
         // Wire search bar
         JTextField searchBar = findSearchBar(header);
         if (searchBar != null) {
+            searchBar.addKeyListener(new KeyAdapter() { @Override public void keyPressed(KeyEvent e) { if (e.getKeyCode() == KeyEvent.VK_ESCAPE) { ((RoundedTextField)searchBar).clearOnFocus(); } } });
             searchBar.addActionListener(e -> {
                 String query = searchBar.getText().trim();
                 if (query.isEmpty()) return;
@@ -476,6 +480,7 @@ public class LibraryGUI {
  
         JTextField searchBar = findSearchBar(header);
         if (searchBar != null) {
+            searchBar.addKeyListener(new KeyAdapter() { @Override public void keyPressed(KeyEvent e) { if (e.getKeyCode() == KeyEvent.VK_ESCAPE) { ((RoundedTextField)searchBar).clearOnFocus(); } } });
             searchBar.addActionListener(e -> {
                 String query = searchBar.getText().trim();
                 if (!query.isEmpty()) showSearchResults(query, contentArea, currentView);
@@ -561,11 +566,11 @@ public class LibraryGUI {
         header.addComponentListener(new ComponentAdapter() {
             @Override public void componentResized(ComponentEvent e) {
                 int w = header.getWidth();
-                avatar.setBounds(w - 200, 14, 44, 44);
-                nameLabel.setBounds(w - 150, 14, 140, 18);
-                roleTag.setBounds(w - 150, 34, 140, 16);
-                logoutBtn.setBounds(w - 95, 18, 80, 34);
-                searchBar.setBounds(260, 18, Math.min(480, w - 460), 36);
+                logoutBtn.setBounds(w - 100, 18, 85, 36);
+                nameLabel.setBounds(w - 250, 16, 140, 18);
+                roleTag.setBounds(w - 250, 36, 140, 16);
+                avatar.setBounds(w - 305, 14, 44, 44);
+                searchBar.setBounds(260, 18, Math.min(480, w - 800), 36);
             }
         });
  
@@ -775,7 +780,24 @@ public class LibraryGUI {
             ? librarySystem.bookTree.maxBorrowedNode.data.nameOfbook + " (" + librarySystem.bookTree.maxBorrowedNode.data.borrowcount + " borrows)"
             : "—";
  
-        JPanel infoCard = createInfoBlock("🏆 Most Borrowed", topBook, "📅 Report Date", LocalDate.now().toString());
+        
+        // --- ADDED: Most Read Author Analysis ---
+        String topAuthor = "Unknown";
+        int maxAuthCount = 0;
+        HashMap<String, Integer> authMap = new HashMap<>();
+        for (Book b : books) {
+            if (b.authorofbook != null) {
+                int count = authMap.getOrDefault(b.authorofbook.authorName, 0) + b.borrowcount;
+                authMap.put(b.authorofbook.authorName, count);
+                if (count > maxAuthCount) {
+                    maxAuthCount = count;
+                    topAuthor = b.authorofbook.authorName;
+                }
+            }
+        }
+        if (maxAuthCount == 0) topAuthor = "No data yet";
+        JPanel infoCard = createInfoBlock("🏆 Most Borrowed", topBook, "✍ Top Author", topAuthor);
+
         infoCard.setPreferredSize(new Dimension(260, 260));
         chartsRow.add(wrapInCard(infoCard, "📋  Quick Facts"));
  
@@ -1212,6 +1234,7 @@ public class LibraryGUI {
         form.add(curPwL);
         RoundedPasswordField curPwF = new RoundedPasswordField("Current password...");
         curPwF.setBounds(40, y+20, 320, 38);
+        form.add(createEyeButton(curPwF)).setBounds(365, y+23, 32, 32);
         form.add(curPwF);
         y += 66;
  
@@ -1220,6 +1243,7 @@ public class LibraryGUI {
         form.add(newPwL);
         RoundedPasswordField newPwF = new RoundedPasswordField("New password...");
         newPwF.setBounds(40, y+20, 320, 38);
+        form.add(createEyeButton(newPwF)).setBounds(365, y+23, 32, 32);
         form.add(newPwF);
         y += 66;
  
@@ -1257,40 +1281,39 @@ public class LibraryGUI {
  
         y += 78;
  
-        // ── Delete Account section ──────────────────────────
+        
+        // ── Professional Danger Zone: Account Deletion ──
+        y += 78;
         JSeparator sepLine2 = new JSeparator();
-        sepLine2.setBounds(40, y, 380, 2);
-        sepLine2.setForeground(new Color(0x5A1020));
+        sepLine2.setBounds(40, y, 420, 2);
+        sepLine2.setForeground(ACCENT_RED);
         form.add(sepLine2);
         y += 14;
- 
-        JLabel delTitle = createLabel("⚠  Delete Account", 14, Font.BOLD, ACCENT_RED);
+
+        JLabel delTitle = createLabel("\\u26A0  Danger Zone", 14, Font.BOLD, ACCENT_RED);
         delTitle.setBounds(40, y, 300, 22);
         form.add(delTitle);
         y += 28;
- 
-        JLabel delInfo = createLabel("<html>This will return all your borrowed books to the library and remove your account.</html>",
-            11, Font.PLAIN, TEXT_MUTED);
-        delInfo.setBounds(40, y, 380, 34);
+
+        JLabel delInfo = createLabel("<html><b>Permanently delete your account.</b><br>All your data will be erased and active borrows returned.</html>", 11, Font.PLAIN, TEXT_MUTED);
+        delInfo.setBounds(40, y, 420, 34);
         form.add(delInfo);
         y += 42;
- 
-        GlowButton delBtn = new GlowButton("🗑  Delete My Account", ACCENT_RED);
-        delBtn.setBounds(40, y, 220, 42);
+
+        GlowButton delBtn = new GlowButton("\\uD83D\\uDDD1  Delete My Account", ACCENT_RED);
+        delBtn.setBounds(40, y, 220, 45);
         form.add(delBtn);
-        JLabel delFb = createLabel("", 12, Font.BOLD, ACCENT_RED);
-        delFb.setBounds(40, y + 50, 420, 22);
-        form.add(delFb);
- 
+
         delBtn.addActionListener(e -> {
             if (loggedRole.equals("admin")) {
-                delFb.setText("⚠ Cannot delete admin account here.");
+                JOptionPane.showMessageDialog(mainFrame, "Admin account cannot be deleted.", "System Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            int confirm = JOptionPane.showConfirmDialog(mainFrame,
-                "Are you sure? All your borrowed books will be returned.", "Delete Account", JOptionPane.YES_NO_OPTION);
+            int confirm = JOptionPane.showConfirmDialog(mainFrame, 
+                "ARE YOU ABSOLUTELY SURE?\\nThis action is irreversible and all data will be lost.", 
+                "Final Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
             if (confirm == JOptionPane.YES_OPTION) {
-                // Return all active borrowed books for this member
+                // Return books
                 for (BorrowRecord r : librarySystem.activeRecords) {
                     if (r.member.id == loggedMember.id && !r.isReturned) {
                         r.isReturned = true;
@@ -1302,10 +1325,11 @@ public class LibraryGUI {
                 passwordStore.remove(loggedMember.id);
                 avatarStore.remove(String.valueOf(loggedMember.id));
                 loggedMember = null;
-                loggedRole   = "";
+                loggedRole = "";
                 animateFadeOut(mainFrame, () -> showLoginScreen());
             }
         });
+
  
         JScrollPane scroll = wrapScrollDark(form);
         outer.add(scroll, BorderLayout.CENTER);
@@ -2381,6 +2405,11 @@ public class LibraryGUI {
             setForeground(TEXT_PRIMARY);
             showingPlaceholder = false;
         }
+
+        // Clear contents and restore placeholder if configured
+        public void clearOnFocus() {
+            setText("");
+        }
  
         @Override public String getText() {
             return showingPlaceholder ? "" : super.getText();
@@ -2593,5 +2622,25 @@ public class LibraryGUI {
             }
         }
     }
+
+    // --- ADDED: Professional Eye Button Helper ---
+    static JButton createEyeButton(RoundedPasswordField field) {
+        JButton btn = new JButton("\uD83D\uDC41"); // Eye emoji
+        btn.setFont(new Font("Segoe UI Symbol", Font.PLAIN, 16));
+        btn.setForeground(TEXT_MUTED);
+        btn.setContentAreaFilled(false);
+        btn.setBorderPainted(false);
+        btn.setFocusPainted(false);
+        btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btn.addActionListener(e -> {
+            if (field.getEchoChar() == '\u25CF') {
+                field.setEchoChar((char)0);
+                btn.setText("\uD83D\uDD12"); // Lock emoji
+            } else {
+                field.setEchoChar('\u25CF');
+                btn.setText("\uD83D\uDC41"); // Eye emoji
+            }
+        });
+        return btn;
+    }
 }
- 
